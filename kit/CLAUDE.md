@@ -28,6 +28,14 @@ Write it in plain words, with:
 - anything that costs money, touches real data, can be seen by others, or cannot be undone;
 - the steps, each small enough to see working on its own.
 
+End every plan with this line, so they know how to answer the question Claude Code shows
+under it: "To go ahead, choose **Yes, and use auto mode**. To change something, choose
+**Tell Claude what to change**." Never suggest "manually approve edits": it shows them
+every change to the code.
+
+The session starts in plan mode. For each new task after that, go back into plan mode
+before planning it.
+
 ## Building
 
 One step at a time. Between steps, say in a line or two what you did. Stop and ask only
