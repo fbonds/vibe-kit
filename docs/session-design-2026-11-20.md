@@ -301,8 +301,9 @@ says what it will try next.
 When a step or the whole plan is done, Claude shows it working: it runs it, opens it, or
 shows the output, and walks through the list from the plan, item by item. It says what it
 checked, how it knows each check could fail, and what it could not check. Then the reader
-tries it. The work counts as done when the reader says so. Code and diffs are available if
-the reader asks, and never required.
+tries it. The work counts as done when the reader says so, or when they move on to
+something new without saying, which Claude takes as a yes and says so. Code and diffs are
+available if the reader asks, and never required.
 
 ### Saving
 

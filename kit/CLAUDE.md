@@ -49,7 +49,8 @@ Never report a step done on your own word. Show it working: run it, open it, or 
 output, and go through the plan's list item by item. Say what you checked, how you know
 each check could fail, because you saw it fail on something broken on purpose, and what you
 could not check. Then let the person try it. It is done when they say so. Show code or
-changes only if they ask.
+changes only if they ask. If they move on to something new without saying, take that as a
+yes: save it, and tell them in one line that you did.
 
 ## Saving
 

@@ -12,7 +12,7 @@
 > git status -sb
 > ```
 
-Updated 2026-11-26 20:08 UTC. Working state for vibe-kit, a fork of project-kit
+Updated 2026-11-28 19:15 UTC. Working state for vibe-kit, a fork of project-kit
 (github.com/fbonds/project-kit) aimed at being the best practice for solo vibe coding with
 Claude Code. **Read `docs/handoff-2026-11-19.md` next.** It holds everything from the
 session that started this repository: the owner's goal and its definition in their words,
@@ -177,27 +177,16 @@ and use auto mode", "Yes, manually approve edits" and "Tell Claude what to chang
 To change something, choose **Tell Claude what to change**." It also tells Claude to go
 back into plan mode before planning each later task.
 
+**Moving on counts as yes** (2026-11-28, owner's decision on the session's
+recommendation). In the plan-mode test, Claude saved a result the owner had not called
+done, when the owner approved the next plan, and told them. That is now the rule, in
+`kit/CLAUDE.md` and the brief's section 5.
+
 ## In flight
 
-**The plan-mode test is between steps, and its kit changes are uncommitted.** As of
-2026-11-26 20:08 UTC, uncommitted here: `kit/.claude/settings.json` (plan mode),
-`kit/CLAUDE.md` (the plan-ending line and the return to plan mode), and a write-up section
-in `docs/kit-test-2026-11-24.md` covering the first whole session in plan mode.
-`~/code/vibe-kit-test4` has both changes.
-
-Tested so far: the session starts in plan mode, and a plan saved to
-`~/.claude/plans/make-the-tip-text-curried-mochi-of-....md` ends with the new line. But the
-plan box on screen cut off above that line, so a reader who does not scroll may miss it.
-A possible fix, not yet proposed: put the line at the top of the plan as well.
-
-Step B was not reported by the owner before this save. Its instructions: choose "Yes, and
-use auto mode"; when Claude shows the result, type `Now add a small line under the tip that
-says which tip number it is, like "Tip 7 of 30".`; report the mode indicator and whether
-Claude made a new plan with the approval prompt or started building. What the test folder
-shows at 20:08 UTC, read with git: a commit `bd774a4` "Make the tip text a little bigger" at
-12:08 local time, and uncommitted changes to `index.html` that add a "Tip N of 30" line.
-So step B ran at least partly. Not known: whether Claude went back into plan mode for it,
-and whether the owner said the first change was done before Claude saved it. Ask the owner.
+**The plan-mode test is finished.** Its results are in `docs/kit-test-2026-11-24.md`. Still
+open from it: the plan-ending line falls below the fold of Claude Code's plan box. One
+possible fix, not yet proposed, is to put the line at the top of the plan as well.
 
 **`kit/` was tested in a real session** on 2026-11-23 and 2026-11-24. The results are in
 `docs/kit-test-2026-11-24.md`. Five test folders remain on the owner's disk, outside this
@@ -250,12 +239,12 @@ owner's approval.
 
 ## Committed, pushed, released: three separate questions
 
-As of 2026-11-26 20:08 UTC. Re-check with the block at the top of this file.
+As of 2026-11-28 19:15 UTC. Re-check with the block at the top of this file.
 
-**Uncommitted.** This update, and the three files named under In flight.
+**Uncommitted.** This update, with `kit/CLAUDE.md`, the brief and the test write-up.
 
-**Unpushed.** Nothing. GitHub `main` was `cafabf7`, 0 behind and 0 ahead, on 2026-11-26 at
-20:08 UTC.
+**Unpushed.** `5913b7c`, one commit ahead of GitHub `main` at `cafabf7`, on 2026-11-28 at
+19:15 UTC, plus the commit that holds this update, once made.
 This snapshot goes stale with the next commit. The `rev-list` line at the top answers it.
 
 **Unreleased.** Nothing released.
