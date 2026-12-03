@@ -80,7 +80,9 @@ each decision and its reason, with any replaced decision kept and marked; and ea
 that can go out of date, with the date you last checked it. Check a fact at the moment you
 write it down, never from what you remember of an earlier check. If you cannot check it,
 write "not checked" in place of a date. Update it after every approved step, without being
-asked. Keep it short enough to read whole. Leave out what git already records.
+asked. Keep it under 200 lines and 25 KB. Leave out what git already records. When it
+gets close, move replaced decisions and the detail of finished work into `HISTORY.md`, and
+leave one line in `PROGRESS.md` saying they are there.
 
 `HOW-IT-WORKS.md` describes how the project works, in plain words, for the person and for
 a future session. Update it with each change.

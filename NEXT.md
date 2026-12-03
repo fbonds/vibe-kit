@@ -12,7 +12,7 @@
 > git status -sb
 > ```
 
-Updated 2026-11-28 19:15 UTC. Working state for vibe-kit, a fork of project-kit
+Updated 2026-12-02 22:56 UTC. Working state for vibe-kit, a fork of project-kit
 (github.com/fbonds/project-kit) aimed at being the best practice for solo vibe coding with
 Claude Code. **Read `docs/handoff-2026-11-19.md` next.** It holds everything from the
 session that started this repository: the owner's goal and its definition in their words,
@@ -182,7 +182,51 @@ recommendation). In the plan-mode test, Claude saved a result the owner had not 
 done, when the owner approved the next plan, and told them. That is now the rule, in
 `kit/CLAUDE.md` and the brief's section 5.
 
+**The brief's open questions are taken in the order 4, 7, 6, 5, 3, 1** (2026-12-02,
+owner's approval of the session's recommendation). Questions 2 and 8 were already decided.
+Reasons: 4 is small, needs no measurement, and pays off in every session. 7, going live,
+comes before 6, the sandbox, because the brief's line 171 says the sandbox limits which
+network hosts commands reach, and going live reaches outside hosts. 5, measurement, stays
+before 3, enforcement, as the path above already ordered them. 1 changes nothing the reader
+sees; move it before 5 if the owner wants 5 to compare against other methods as well as
+plain Claude Code.
+
+**The kit's state file stays under 200 lines** (2026-12-02, owner's approval). When it gets
+close, replaced decisions and the detail of finished work move to `HISTORY.md`, with one
+line in `PROGRESS.md` saying they are there. Current decisions, what works, what is left,
+what is known to be wrong, and lessons stay. The number comes from
+`docs/sources-2026-11-18/mem.txt`, saved 2026-11-18 and not re-checked: line 90 targets
+under 200 lines per `CLAUDE.md`, and lines 550-552 limit `MEMORY.md` to its first 200 lines
+or 25KB. Written into `kit/CLAUDE.md` under "Keeping state". Instructed, not enforced, and
+untested. A hook that counts lines is a candidate for question 3. The `kit/PROGRESS.md`
+starter line "A replaced decision stays, with a line saying what replaced it and when" was
+left as it is: it stays true until the move.
+Replaced in part on 2026-12-02: the limit is 200 lines and 25 KB. See the next entry.
+
+**The kit's state file stays under 200 lines and 25 KB** (2026-12-02, owner's decision on
+the session's recommendation). A line count alone depends on wrapping: a file written one
+paragraph per line can stay under 200 lines and grow several times larger. Anthropic's
+memory limit counts both, "the first 200 lines or the first 25KB, whichever comes first"
+(`docs/sources-2026-11-18/mem.txt:550`). Everything else in the entry above stands.
+
 ## In flight
+
+**Question 4's second change, to the brief, is proposed and not yet approved.** The
+session said it would show the wording before writing it. Proposed for
+`docs/session-design-2026-11-20.md`, verbatim:
+
+- Section 9, question 4 becomes: "4. **The size of the state file.** Decided on
+  2026-12-02: under 200 lines and 25 KB. When it gets close, replaced decisions and the
+  detail of finished work move to `HISTORY.md`, with one line in the state file saying
+  they are there. The numbers are the limits Claude Code puts on its own memory file, and
+  200 lines is also Anthropic's target for `CLAUDE.md` files, from the memory page saved
+  2026-11-18. Instructed, not enforced, and untested. A hook that counts lines belongs to
+  question 3."
+- Section 7, "The file stays short enough to be read whole." becomes "The file stays under
+  200 lines and 25 KB."
+
+Also stale in the brief: question 6 says the permission mode is open. Plan mode was
+decided on 2026-11-26. Fix it when question 6 is taken, or sooner if the owner says.
 
 **The plan-mode test is finished.** Its results are in `docs/kit-test-2026-11-24.md`. Still
 open from it: the plan-ending line falls below the fold of Claude Code's plan box. One
@@ -191,9 +235,10 @@ possible fix, not yet proposed, is to put the line at the top of the plan as wel
 **`kit/` was tested in a real session** on 2026-11-23 and 2026-11-24. The results are in
 `docs/kit-test-2026-11-24.md`. Five test folders remain on the owner's disk, outside this
 repository, listed with `ls -d` on 2026-11-24: `~/code/vibe-kit-test`, its stand-in backup
-`~/code/vibe-kit-test-remote.git`, and `~/code/vibe-kit-test2`, `-test3` and `-test4`. Each
-of the last three has a `.claude/settings.local.json` that excludes the owner's global
-`CLAUDE.md`. Keep them or delete them as the owner chooses.
+`~/code/vibe-kit-test-remote.git`, and `~/code/vibe-kit-test2`, `-test3` and `-test4`, all
+five still present by `ls -d` on 2026-12-02. Each of the last three has a
+`.claude/settings.local.json` that excludes the owner's global `CLAUDE.md`. Keep them or
+delete them as the owner chooses.
 
 **The session design brief is complete and approved,** `docs/session-design-2026-11-20.md`,
 approved section by section by the owner on 2026-11-21 and 2026-11-23. It holds the reader,
@@ -231,7 +276,8 @@ has only a `.txt`. On 2026-11-19 `git status --ignored` listed those 47 files an
 These are the next steps, in order. Raise them one at a time. Do not begin any without the
 owner's approval.
 
-1. The brief's open questions, in its section 9, in the order the owner chooses.
+1. The brief's open questions, in its section 9, in the approved order 4, 7, 6, 5, 3, 1
+   (see Decided). Question 4 is under way: see In flight. Question 7, going live, is next.
 2. In project-kit, with the owner's approval and from a session there: delete the vibe-kit
    entry under In flight in its `NEXT.md`, which says to do so once this file exists. Its
    three commits are pushed: on 2026-11-20 at 00:45 UTC its `origin/main` was `83b8a27`,
@@ -239,12 +285,14 @@ owner's approval.
 
 ## Committed, pushed, released: three separate questions
 
-As of 2026-11-28 19:15 UTC. Re-check with the block at the top of this file.
+As of 2026-12-02 22:56 UTC. Re-check with the block at the top of this file.
 
-**Uncommitted.** This update, with `kit/CLAUDE.md`, the brief and the test write-up.
+**Uncommitted.** Nothing. This update and `kit/CLAUDE.md` are committed together, at the
+owner's request on 2026-12-02.
 
-**Unpushed.** `5913b7c`, one commit ahead of GitHub `main` at `cafabf7`, on 2026-11-28 at
-19:15 UTC, plus the commit that holds this update, once made.
+**Unpushed.** `5913b7c` and `78d6e44`, two commits ahead of GitHub `main` at `cafabf7`, on
+2026-12-02 at 22:56 UTC by `git ls-remote` and `git rev-list` after a fetch, plus the
+commit that holds this update, once made.
 This snapshot goes stale with the next commit. The `rev-list` line at the top answers it.
 
 **Unreleased.** Nothing released.
