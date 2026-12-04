@@ -343,8 +343,8 @@ about any of it. Each item is instructed unless section 3 says otherwise.
   what is left and what is known to be wrong; each decision and its reason, with replaced
   decisions kept and marked; and each fact that can go out of date, with the date it was
   last checked. Each is checked when it is written, not recalled. Claude reads it at the
-  start of every session and checks anything that could have changed. The file stays short
-  enough to be read whole. What the saved history already records is left out.
+  start of every session and checks anything that could have changed. The file stays under
+  200 lines and 25 KB. What the saved history already records is left out.
 - **How the project works**, described in plain words and updated with each change, so the
   reader and any later session can follow it.
 - **Checking.** Before a step counts as done, Claude runs its checks, shows that each one
@@ -392,9 +392,12 @@ first files, but each is settled before the part it affects is called done.
 3. **Which instructed items become enforced.** Section 3 names candidates: a Stop hook that
    runs the checks, a SessionStart hook that loads the state, a hook that scans for keys.
    Each needs a test that shows it working and failing.
-4. **The size of the state file.** Section 7 says it stays short enough to be read whole.
-   The number, and what moves out when it is reached, are not set. Claude Code loads only
-   the first 200 lines or 25 KB of its own memory file, which is one reference point.
+4. **The size of the state file.** Decided on 2026-12-02: under 200 lines and 25 KB. When
+   it gets close, replaced decisions and the detail of finished work move to `HISTORY.md`,
+   with one line in the state file saying they are there. The numbers are the limits
+   Claude Code puts on its own memory file, and 200 lines is also Anthropic's target for
+   `CLAUDE.md` files, from the memory page saved 2026-11-18. Instructed, not enforced, and
+   untested. A hook that counts lines belongs to question 3.
 5. **How vibe-kit shows it is better.** The owner's definition of best is "Compared both to
    plain and to other published methods". That needs measured results, with vibe-kit
    against plain Claude Code at least. Section 3's last stretch adds that how fast the work

@@ -12,7 +12,7 @@
 > git status -sb
 > ```
 
-Updated 2026-12-02 22:56 UTC. Working state for vibe-kit, a fork of project-kit
+Updated 2026-12-04 00:39 UTC. Working state for vibe-kit, a fork of project-kit
 (github.com/fbonds/project-kit) aimed at being the best practice for solo vibe coding with
 Claude Code. **Read `docs/handoff-2026-11-19.md` next.** It holds everything from the
 session that started this repository: the owner's goal and its definition in their words,
@@ -211,22 +211,42 @@ memory limit counts both, "the first 200 lines or the first 25KB, whichever come
 
 ## In flight
 
-**Question 4's second change, to the brief, is proposed and not yet approved.** The
-session said it would show the wording before writing it. Proposed for
-`docs/session-design-2026-11-20.md`, verbatim:
-
-- Section 9, question 4 becomes: "4. **The size of the state file.** Decided on
-  2026-12-02: under 200 lines and 25 KB. When it gets close, replaced decisions and the
-  detail of finished work move to `HISTORY.md`, with one line in the state file saying
-  they are there. The numbers are the limits Claude Code puts on its own memory file, and
-  200 lines is also Anthropic's target for `CLAUDE.md` files, from the memory page saved
-  2026-11-18. Instructed, not enforced, and untested. A hook that counts lines belongs to
-  question 3."
-- Section 7, "The file stays short enough to be read whole." becomes "The file stays under
-  200 lines and 25 KB."
+**Question 4 is done.** The brief records it in sections 7 and 9 as of 2026-12-03, with
+the owner's approval.
 
 Also stale in the brief: question 6 says the permission mode is open. Plan mode was
 decided on 2026-11-26. Fix it when question 6 is taken, or sooner if the owner says.
+
+**Question 7, going live, has started, and its first question awaits the owner's answer.**
+The session read what the brief already says: going live needs the reader's yes (section
+5); the plan includes going live from the start (section 3, "The last stretch"); before
+anything goes live Claude says who can see the data, who can change it, what costs money,
+and what it could not check (section 3, "It is insecure by default"); and vibe-kit must
+work for any project (section 8, test 8). It then asked how much vibe-kit should decide for
+the reader, with three options:
+
+- A. A check before going live, and nothing more. vibe-kit sets what Claude checks and
+  tells the reader before any project goes live. How it goes live, which host or which
+  store, is planned per project like any other technology in a plan.
+- B. A default route for each kind of project, such as a named host for websites. The
+  reader chooses less, and vibe-kit names providers.
+- C. Both.
+
+The session recommended A: it meets test 8 without listing every kind of project; a named
+provider goes out of date as prices and terms change, upkeep the reader cannot do; and the
+plan already proposes technology "and why, in a sentence each" (section 5), which covers
+the host. What B adds is less choosing for the reader. Under A, Claude can still recommend
+one host in the plan. The owner has not answered. Ask again, then go on one question at a
+time.
+
+**The owner has not decided whether this repository has a line width.** No width is
+written in vibe-kit's files. Measured on 2026-12-02, its wrapped files run mostly to 91
+characters, with 17 lines at 92 and 3 at 93. project-kit checks its README with
+`awk '!/^\|/ && !/^\[[^]]*\]: / && length>93' README.md` (`TRAPS.md:131` there). The
+session asked whether to write "wrap prose at 92, check for lines over 93" into
+`CLAUDE.md`, or stop treating width as a check. Not answered. Width has no effect on the
+kit's reader, since `kit/CLAUDE.md` says nothing about it. It did matter to the state-file
+limit, which is why that limit counts 25 KB as well as 200 lines.
 
 **The plan-mode test is finished.** Its results are in `docs/kit-test-2026-11-24.md`. Still
 open from it: the plan-ending line falls below the fold of Claude Code's plan box. One
@@ -236,7 +256,7 @@ possible fix, not yet proposed, is to put the line at the top of the plan as wel
 `docs/kit-test-2026-11-24.md`. Five test folders remain on the owner's disk, outside this
 repository, listed with `ls -d` on 2026-11-24: `~/code/vibe-kit-test`, its stand-in backup
 `~/code/vibe-kit-test-remote.git`, and `~/code/vibe-kit-test2`, `-test3` and `-test4`, all
-five still present by `ls -d` on 2026-12-02. Each of the last three has a
+five still present by `ls -d` on 2026-12-04. Each of the last three has a
 `.claude/settings.local.json` that excludes the owner's global `CLAUDE.md`. Keep them or
 delete them as the owner chooses.
 
@@ -277,7 +297,7 @@ These are the next steps, in order. Raise them one at a time. Do not begin any w
 owner's approval.
 
 1. The brief's open questions, in its section 9, in the approved order 4, 7, 6, 5, 3, 1
-   (see Decided). Question 4 is under way: see In flight. Question 7, going live, is next.
+   (see Decided). Question 4 is done. Question 7, going live, is under way: see In flight.
 2. In project-kit, with the owner's approval and from a session there: delete the vibe-kit
    entry under In flight in its `NEXT.md`, which says to do so once this file exists. Its
    three commits are pushed: on 2026-11-20 at 00:45 UTC its `origin/main` was `83b8a27`,
@@ -285,14 +305,14 @@ owner's approval.
 
 ## Committed, pushed, released: three separate questions
 
-As of 2026-12-02 22:56 UTC. Re-check with the block at the top of this file.
+As of 2026-12-04 00:39 UTC. Re-check with the block at the top of this file.
 
-**Uncommitted.** Nothing. This update and `kit/CLAUDE.md` are committed together, at the
-owner's request on 2026-12-02.
+**Uncommitted.** Nothing. This update and the brief's question 4 change are committed
+together, at the owner's request on 2026-12-04.
 
-**Unpushed.** `5913b7c` and `78d6e44`, two commits ahead of GitHub `main` at `cafabf7`, on
-2026-12-02 at 22:56 UTC by `git ls-remote` and `git rev-list` after a fetch, plus the
-commit that holds this update, once made.
+**Unpushed.** `5913b7c`, `78d6e44` and `eed6771`, three commits ahead of GitHub `main` at
+`cafabf7`, on 2026-12-04 at 00:39 UTC by `git ls-remote` and `git rev-list` after a fetch,
+plus the commit that holds this update, once made.
 This snapshot goes stale with the next commit. The `rev-list` line at the top answers it.
 
 **Unreleased.** Nothing released.
