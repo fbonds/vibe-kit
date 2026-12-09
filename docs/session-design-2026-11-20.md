@@ -405,6 +405,13 @@ first files, but each is settled before the part it affects is called done.
 6. **Default settings.** Whether vibe-kit turns the sandbox on, and which permission mode it
    starts in. The sandbox covers macOS, Linux and WSL2. The renderer is decided:
    fullscreen, 2026-11-25. The sandbox and the permission mode are still open.
-7. **Going live.** Section 5 asks for the reader's yes before anything goes live. How
-   Claude takes any kind of project live, and what it checks first, is not described.
+7. **Going live.** Decided on 2026-12-04: vibe-kit sets a check before going live, and no
+   default route. The host or store is planned per project, like any other technology.
+   Before asking for the reader's yes, Claude says who can see the data and who can change
+   it, what costs money and the spending limit to set, how to take it down or go back,
+   checked to be possible, and what it could not check. Before going live it checks the
+   published files for keys, copies any real data, and has the reader sign up for any
+   account in their own name. After going live it checks the live copy against the plan's
+   list. Written into `kit/CLAUDE.md` under "Going live". Instructed and untested. The
+   reasons are in `docs/going-live-2026-12-04.md`.
 8. **A license.** Decided on 2026-11-24: MIT-0, in `LICENSE`, the same as project-kit.

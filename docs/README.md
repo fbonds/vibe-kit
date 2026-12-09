@@ -49,6 +49,9 @@ owner on 2026-11-23.
 **`kit-test-2026-11-24.md`** records the first run of `kit/` inside Claude Code: what
 worked, what failed, and what was not tested.
 
+**`going-live-2026-12-04.md`** works the brief's question 7, going live: what the brief
+already said, the decisions on it, and the proposed section for `kit/CLAUDE.md`.
+
 **`pitfalls-research-2026-11-20.md`** is the evidence for the pitfalls of raw agentic AI
 coding, gathered 2026-11-20 for the session design brief: 21 pitfalls and two more, each
 with a verdict and its sources. Its pages are in `sources-2026-11-20/`, on the owner's disk

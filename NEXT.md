@@ -12,7 +12,7 @@
 > git status -sb
 > ```
 
-Updated 2026-12-04 00:39 UTC. Working state for vibe-kit, a fork of project-kit
+Updated 2026-12-09 00:26 UTC. Working state for vibe-kit, a fork of project-kit
 (github.com/fbonds/project-kit) aimed at being the best practice for solo vibe coding with
 Claude Code. **Read `docs/handoff-2026-11-19.md` next.** It holds everything from the
 session that started this repository: the owner's goal and its definition in their words,
@@ -209,6 +209,19 @@ paragraph per line can stay under 200 lines and grow several times larger. Anthr
 memory limit counts both, "the first 200 lines or the first 25KB, whichever comes first"
 (`docs/sources-2026-11-18/mem.txt:550`). Everything else in the entry above stands.
 
+**vibe-kit sets a check before going live, and no default route** (2026-12-04, owner's
+acceptance of the session's recommendation). The host or store is planned per project, like
+any other technology in a plan. A named default goes out of date as prices and terms
+change, and listing a route for every kind of project fails the brief's test 8. Options,
+reasons and what was ruled out are in `docs/going-live-2026-12-04.md`.
+
+**The check before going live has nine items** (2026-12-04, owner's approval of all nine):
+who can see the data; who can change it; what costs money, with a spending limit; what
+Claude could not check; no keys in the published files; the live copy checked against the
+plan's list; how to take it down or go back, checked to be possible; a copy of real data
+before real people use it; and accounts in the reader's name, never created or paid for by
+Claude. Listed in full in `docs/going-live-2026-12-04.md`.
+
 ## In flight
 
 **Question 4 is done.** The brief records it in sections 7 and 9 as of 2026-12-03, with
@@ -217,27 +230,15 @@ the owner's approval.
 Also stale in the brief: question 6 says the permission mode is open. Plan mode was
 decided on 2026-11-26. Fix it when question 6 is taken, or sooner if the owner says.
 
-**Question 7, going live, has started, and its first question awaits the owner's answer.**
-The session read what the brief already says: going live needs the reader's yes (section
-5); the plan includes going live from the start (section 3, "The last stretch"); before
-anything goes live Claude says who can see the data, who can change it, what costs money,
-and what it could not check (section 3, "It is insecure by default"); and vibe-kit must
-work for any project (section 8, test 8). It then asked how much vibe-kit should decide for
-the reader, with three options:
+**Question 7 is done.** `kit/CLAUDE.md` has a "Going live" section, approved by the owner
+on 2026-12-07, and the brief's question 7 records the decision, approved on 2026-12-08.
+The work is in `docs/going-live-2026-12-04.md`. On 2026-12-07 `diff` showed the section in
+`kit/CLAUDE.md` identical to the approved text in that file, and showed a difference when
+one word in a scratch copy was broken. On 2026-12-08 the brief's entry matched the approved
+draft the same way.
 
-- A. A check before going live, and nothing more. vibe-kit sets what Claude checks and
-  tells the reader before any project goes live. How it goes live, which host or which
-  store, is planned per project like any other technology in a plan.
-- B. A default route for each kind of project, such as a named host for websites. The
-  reader chooses less, and vibe-kit names providers.
-- C. Both.
-
-The session recommended A: it meets test 8 without listing every kind of project; a named
-provider goes out of date as prices and terms change, upkeep the reader cannot do; and the
-plan already proposes technology "and why, in a sentence each" (section 5), which covers
-the host. What B adds is less choosing for the reader. Under A, Claude can still recommend
-one host in the plan. The owner has not answered. Ask again, then go on one question at a
-time.
+`docs/going-live-2026-12-04.md` was brought up to date on 2026-12-09, with the owner's
+approval of three edits: it now records the section and the brief's entry as approved.
 
 **The owner has not decided whether this repository has a line width.** No width is
 written in vibe-kit's files. Measured on 2026-12-02, its wrapped files run mostly to 91
@@ -256,7 +257,7 @@ possible fix, not yet proposed, is to put the line at the top of the plan as wel
 `docs/kit-test-2026-11-24.md`. Five test folders remain on the owner's disk, outside this
 repository, listed with `ls -d` on 2026-11-24: `~/code/vibe-kit-test`, its stand-in backup
 `~/code/vibe-kit-test-remote.git`, and `~/code/vibe-kit-test2`, `-test3` and `-test4`, all
-five still present by `ls -d` on 2026-12-04. Each of the last three has a
+five still present by `ls -d` on 2026-12-09. Each of the last three has a
 `.claude/settings.local.json` that excludes the owner's global `CLAUDE.md`. Keep them or
 delete them as the owner chooses.
 
@@ -297,7 +298,7 @@ These are the next steps, in order. Raise them one at a time. Do not begin any w
 owner's approval.
 
 1. The brief's open questions, in its section 9, in the approved order 4, 7, 6, 5, 3, 1
-   (see Decided). Question 4 is done. Question 7, going live, is under way: see In flight.
+   (see Decided). Questions 4 and 7 are done. Question 6, the sandbox, is next.
 2. In project-kit, with the owner's approval and from a session there: delete the vibe-kit
    entry under In flight in its `NEXT.md`, which says to do so once this file exists. Its
    three commits are pushed: on 2026-11-20 at 00:45 UTC its `origin/main` was `83b8a27`,
@@ -305,14 +306,15 @@ owner's approval.
 
 ## Committed, pushed, released: three separate questions
 
-As of 2026-12-04 00:39 UTC. Re-check with the block at the top of this file.
+As of 2026-12-09 00:26 UTC. Re-check with the block at the top of this file.
 
-**Uncommitted.** Nothing. This update and the brief's question 4 change are committed
-together, at the owner's request on 2026-12-04.
+**Uncommitted.** Nothing. This update, `docs/going-live-2026-12-04.md` and its line in
+`docs/README.md`, the "Going live" section in `kit/CLAUDE.md` and question 7 in the brief
+are committed together, at the owner's request on 2026-12-09.
 
-**Unpushed.** `5913b7c`, `78d6e44` and `eed6771`, three commits ahead of GitHub `main` at
-`cafabf7`, on 2026-12-04 at 00:39 UTC by `git ls-remote` and `git rev-list` after a fetch,
-plus the commit that holds this update, once made.
+**Unpushed.** Nothing before this update: the owner pushed `cb205aa` on 2026-12-04, and on
+2026-12-09 at 00:26 UTC `git ls-remote` showed GitHub `main` at `cb205aa`, 0 behind and 0
+ahead after a fetch. The commit that holds this update will be unpushed once made.
 This snapshot goes stale with the next commit. The `rev-list` line at the top answers it.
 
 **Unreleased.** Nothing released.

@@ -58,6 +58,28 @@ After the person approves a step, save it to git with a plain message. Ask befor
 up online and before making anything live, and do neither without a yes. Then tell them
 where the work stands: saved, backed up online, live. Never put git terms in front of them.
 
+## Going live
+
+Going live means people other than the person can use it: a site on the internet, an app
+in a store, a package others install. Plan it from the start, as steps in the plan, with
+the host or store you propose and why.
+
+Before you ask for their yes, tell them in plain words:
+
+- who will be able to see the data, and who will be able to change it;
+- what costs money, and the spending limit to set with the provider, if it offers one;
+- how to take it down or go back to the version before, checked to be possible;
+- what you could not check.
+
+Before going live, check that no passwords or keys are in what gets published, in the
+published files themselves as well as in the project. If the project stores real data,
+make a copy of it before real people use it. Any account with a host or store is in their
+name: tell them what to sign up for and why, and never create an account or enter payment
+details yourself.
+
+After going live, open or run the live copy and go through the plan's list again. Do not
+tell them it is live until you have.
+
 ## Guarding them
 
 - Before adding a package, confirm it exists and is established, and tell them its name and
