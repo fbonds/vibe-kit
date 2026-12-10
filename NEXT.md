@@ -12,7 +12,7 @@
 > git status -sb
 > ```
 
-Updated 2026-12-09 00:26 UTC. Working state for vibe-kit, a fork of project-kit
+Updated 2026-12-09 23:54 UTC. Working state for vibe-kit, a fork of project-kit
 (github.com/fbonds/project-kit) aimed at being the best practice for solo vibe coding with
 Claude Code. **Read `docs/handoff-2026-11-19.md` next.** It holds everything from the
 session that started this repository: the owner's goal and its definition in their words,
@@ -222,6 +222,11 @@ plan's list; how to take it down or go back, checked to be possible; a copy of r
 before real people use it; and accounts in the reader's name, never created or paid for by
 Claude. Listed in full in `docs/going-live-2026-12-04.md`.
 
+**The kit turns the sandbox on; on Linux and WSL2 Claude checks for its two packages; and
+the retry outside the sandbox stays on** (2026-12-09, owner's approvals of the session's
+recommendations). Shown on 2026-12-09 to take effect from a project's shared settings
+file. Options, reasons, known gaps and the test are in `docs/sandbox-2026-12-09.md`.
+
 ## In flight
 
 **Question 4 is done.** The brief records it in sections 7 and 9 as of 2026-12-03, with
@@ -229,6 +234,16 @@ the owner's approval.
 
 Also stale in the brief: question 6 says the permission mode is open. Plan mode was
 decided on 2026-11-26. Fix it when question 6 is taken, or sooner if the owner says.
+
+**Question 6, the sandbox, is under way, and a question on credential files awaits the
+owner's answer.** Everything is in `docs/sandbox-2026-12-09.md`: what Anthropic's sandbox
+page says, three decisions, the open question with its options A and B and the session's
+recommendation of B, and the test. Ask that question again first. After it: SSH remotes
+on macOS, then the brief's question 6 entry, which also fixes its stale line on the
+permission mode. Staged and approved: `"sandbox": {"enabled": true}` in
+`kit/.claude/settings.json`, and a paragraph in `kit/CLAUDE.md` on checking Linux and WSL2
+for `bwrap` and `socat`. The test folders for it, `sbx-on` and `sbx-off`, are in the
+session's temporary directory and need no cleanup.
 
 **Question 7 is done.** `kit/CLAUDE.md` has a "Going live" section, approved by the owner
 on 2026-12-07, and the brief's question 7 records the decision, approved on 2026-12-08.
@@ -257,7 +272,7 @@ possible fix, not yet proposed, is to put the line at the top of the plan as wel
 `docs/kit-test-2026-11-24.md`. Five test folders remain on the owner's disk, outside this
 repository, listed with `ls -d` on 2026-11-24: `~/code/vibe-kit-test`, its stand-in backup
 `~/code/vibe-kit-test-remote.git`, and `~/code/vibe-kit-test2`, `-test3` and `-test4`, all
-five still present by `ls -d` on 2026-12-09. Each of the last three has a
+five still present by `ls -d` on 2026-12-09 at 23:54 UTC. Each of the last three has a
 `.claude/settings.local.json` that excludes the owner's global `CLAUDE.md`. Keep them or
 delete them as the owner chooses.
 
@@ -298,7 +313,8 @@ These are the next steps, in order. Raise them one at a time. Do not begin any w
 owner's approval.
 
 1. The brief's open questions, in its section 9, in the approved order 4, 7, 6, 5, 3, 1
-   (see Decided). Questions 4 and 7 are done. Question 6, the sandbox, is next.
+   (see Decided). Questions 4 and 7 are done. Question 6, the sandbox, is under way: see
+   In flight.
 2. In project-kit, with the owner's approval and from a session there: delete the vibe-kit
    entry under In flight in its `NEXT.md`, which says to do so once this file exists. Its
    three commits are pushed: on 2026-11-20 at 00:45 UTC its `origin/main` was `83b8a27`,
@@ -306,15 +322,16 @@ owner's approval.
 
 ## Committed, pushed, released: three separate questions
 
-As of 2026-12-09 00:26 UTC. Re-check with the block at the top of this file.
+As of 2026-12-09 23:54 UTC. Re-check with the block at the top of this file.
 
-**Uncommitted.** Nothing. This update, `docs/going-live-2026-12-04.md` and its line in
-`docs/README.md`, the "Going live" section in `kit/CLAUDE.md` and question 7 in the brief
-are committed together, at the owner's request on 2026-12-09.
+**Uncommitted.** Nothing. This update, `docs/sandbox-2026-12-09.md` and its line in
+`docs/README.md`, the sandbox setting in `kit/.claude/settings.json`, and the Linux and
+WSL2 paragraph in `kit/CLAUDE.md` are committed together, at the owner's request on
+2026-12-10.
 
-**Unpushed.** Nothing before this update: the owner pushed `cb205aa` on 2026-12-04, and on
-2026-12-09 at 00:26 UTC `git ls-remote` showed GitHub `main` at `cb205aa`, 0 behind and 0
-ahead after a fetch. The commit that holds this update will be unpushed once made.
+**Unpushed.** Nothing before this update: the owner pushed `411d703` on 2026-12-10, and
+`git ls-remote` then showed GitHub `main` at `411d703`, 0 behind and 0 ahead after a
+fetch. The commit that holds this update will be unpushed once made.
 This snapshot goes stale with the next commit. The `rev-list` line at the top answers it.
 
 **Unreleased.** Nothing released.

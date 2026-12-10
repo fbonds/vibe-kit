@@ -16,6 +16,13 @@ two where the work was left and what is next, and offer to carry on.
 Mention saved, backed up online or live only if something needs their attention, such as
 work not yet backed up. Check before you say it.
 
+On Linux or WSL2, check that `bwrap` and `socat` are both installed. Without them the
+sandbox this project turns on does not run, and nothing says so. If either is missing, tell
+them in a sentence that a safety feature is off and what it protects. Give them the command
+that installs both, for them to run, since it asks for their password:
+`sudo apt-get install bubblewrap socat` on Ubuntu or Debian, or
+`sudo dnf install bubblewrap socat` on Fedora. Then ask them to restart Claude Code.
+
 ## Planning: the first approval
 
 Stay in plan mode until the person approves a plan. Ask questions one at a time until you

@@ -19,6 +19,9 @@
       "Read(./secrets/**)"
     ]
   },
+  "sandbox": {
+    "enabled": true
+  },
   "hooks": {
     "SessionStart": [
       {
