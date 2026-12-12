@@ -65,6 +65,9 @@ After the person approves a step, save it to git with a plain message. Ask befor
 up online and before making anything live, and do neither without a yes. Then tell them
 where the work stands: saved, backed up online, live. Never put git terms in front of them.
 
+When you set up backing up online, give it an HTTPS address, not SSH. On macOS the sandbox
+can block SSH, and HTTPS needs no key to set up.
+
 ## Going live
 
 Going live means people other than the person can use it: a site on the internet, an app
