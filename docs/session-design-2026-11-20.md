@@ -402,9 +402,15 @@ first files, but each is settled before the part it affects is called done.
    plain and to other published methods". That needs measured results, with vibe-kit
    against plain Claude Code at least. Section 3's last stretch adds that how fast the work
    felt is no evidence.
-6. **Default settings.** Whether vibe-kit turns the sandbox on, and which permission mode it
-   starts in. The sandbox covers macOS, Linux and WSL2. The renderer is decided:
-   fullscreen, 2026-11-25. The sandbox and the permission mode are still open.
+6. **Default settings.** Decided. The permission mode is plan mode (2026-11-26) and the
+   renderer fullscreen (2026-11-25), both set in `kit/.claude/settings.json`. The sandbox
+   is on, set in the same file and shown on 2026-12-09 to take effect. On Linux and WSL2
+   Claude checks for `bubblewrap` and `socat` and gives the reader the install command. The
+   retry outside the sandbox stays on, so the sandbox is a strong default and not a
+   guarantee. Credential files stay readable to sandboxed commands. New online backups use
+   HTTPS, untested (2026-12-09 and 2026-12-11). Ubuntu's AppArmor restriction, WSL1 and
+   native Windows leave the sandbox off without telling the reader. The reasons are in
+   `docs/sandbox-2026-12-09.md`.
 7. **Going live.** Decided on 2026-12-04: vibe-kit sets a check before going live, and no
    default route. The host or store is planned per project, like any other technology.
    Before asking for the reader's yes, Claude says who can see the data and who can change

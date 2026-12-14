@@ -12,7 +12,7 @@
 > git status -sb
 > ```
 
-Updated 2026-12-11 00:48 UTC. Working state for vibe-kit, a fork of project-kit
+Updated 2026-12-12 01:08 UTC. Working state for vibe-kit, a fork of project-kit
 (github.com/fbonds/project-kit) aimed at being the best practice for solo vibe coding with
 Claude Code. **Read `docs/handoff-2026-11-19.md` next.** It holds everything from the
 session that started this repository: the owner's goal and its definition in their words,
@@ -227,6 +227,36 @@ the retry outside the sandbox stays on** (2026-12-09, owner's approvals of the s
 recommendations). Shown on 2026-12-09 to take effect from a project's shared settings
 file. Options, reasons, known gaps and the test are in `docs/sandbox-2026-12-09.md`.
 
+**Credential files stay readable to sandboxed commands** (2026-12-11, owner's choice of
+option B, the session's recommendation). Option A, denying reads of `~/.ssh` and cloud
+credential files with `sandbox.credentials` and `Read(...)` deny rules, was ruled out: it
+breaks `git push` over SSH on Linux and WSL2 (sandbox page line 977), sends deploy tools to
+the retry outside the sandbox, and has no end to its list of files. Reason for B: a key
+read does no harm unless it leaves the machine, and the sandbox's closed network and auto
+mode's classifier both stand in the way. Cost: a key is one layer more exposed than
+Anthropic's example, which denies `~/.aws/credentials` and `~/.ssh` (lines 415-428). No
+settings change.
+
+**New online backups use an HTTPS address, not SSH** (2026-12-11, owner's choice of option
+A, untested). On macOS the sandbox can block git over SSH (sandbox page line 966). Written
+into `kit/CLAUDE.md` under "Saving" in `7b3e2fb`, as: "When you set up backing up online,
+give it an HTTPS address, not SSH. On macOS the sandbox can block SSH, and HTTPS needs no
+key to set up." The owner chose it without seeing the wording first. Ruled out: B, saying
+nothing, which leaves each SSH push on macOS to fail and be retried outside the sandbox.
+Untested, and offered as a test the owner declined for now: whether an HTTPS push works
+inside the sandbox on macOS, since git's password helper reads the keychain and the page
+does not say whether the sandbox allows that. If it does not, HTTPS fails as SSH does and
+the sentence gains nothing. The test needs a push to a real GitHub repository, such as a
+private one made for it and deleted after, which is the owner's call.
+
+**Do not alter project-kit in any way** (2026-12-14, owner's decision). The owner,
+verbatim: "project-kit has radically changed since this effort started. No cleanup there
+should be done. Do not alter project kit in any way. Any pending work there is now null
+and void." This withdraws the queued cleanup of the vibe-kit entry in project-kit's
+`NEXT.md`, and the handoff's notes on project-kit's unpushed commits and that entry. Facts
+recorded here and in the handoff about project-kit describe it as it was in November 2026,
+not as it is now. Reading it is not forbidden by this, but nothing here depends on it.
+
 ## In flight
 
 **Question 4 is done.** The brief records it in sections 7 and 9 as of 2026-12-03, with
@@ -235,17 +265,8 @@ the owner's approval.
 Also stale in the brief: question 6 says the permission mode is open. Plan mode was
 decided on 2026-11-26. Fix it when question 6 is taken, or sooner if the owner says.
 
-**Question 6, the sandbox, is under way, and a question on credential files awaits the
-owner's answer.** Everything is in `docs/sandbox-2026-12-09.md`: what Anthropic's sandbox
-page says, three decisions, the open question with its options A and B and the session's
-recommendation of B, and the test. The question was asked again on 2026-12-10 and is still
-unanswered. Ask it again first. After it: SSH remotes on macOS, where `git push` to an SSH
-remote can fail in the sandbox (page line 966); the retry outside covers it, and whether
-the kit should prefer HTTPS remotes is open. Then the brief's question 6 entry, which also
-fixes its stale line on the permission mode. Committed in `80b02a7`, approved:
-`"sandbox": {"enabled": true}` in `kit/.claude/settings.json`, and a paragraph in
-`kit/CLAUDE.md` on checking Linux and WSL2 for `bwrap` and `socat`. The test folders for
-it, `sbx-on` and `sbx-off`, are in the session's temporary directory and need no cleanup.
+**Question 6 is done.** `docs/sandbox-2026-12-09.md` and the brief's question 6 record all
+its decisions, approved by the owner on 2026-12-14.
 
 **Question 7 is done.** `kit/CLAUDE.md` has a "Going live" section, approved by the owner
 on 2026-12-07, and the brief's question 7 records the decision, approved on 2026-12-08.
@@ -274,7 +295,7 @@ possible fix, not yet proposed, is to put the line at the top of the plan as wel
 `docs/kit-test-2026-11-24.md`. Five test folders remain on the owner's disk, outside this
 repository, listed with `ls -d` on 2026-11-24: `~/code/vibe-kit-test`, its stand-in backup
 `~/code/vibe-kit-test-remote.git`, and `~/code/vibe-kit-test2`, `-test3` and `-test4`, all
-five still present by `ls -d` on 2026-12-11 at 00:48 UTC. Each of the last three has a
+five still present by `ls -d` on 2026-12-12 at 01:08 UTC. Each of the last three has a
 `.claude/settings.local.json` that excludes the owner's global `CLAUDE.md`. Keep them or
 delete them as the owner chooses.
 
@@ -315,22 +336,23 @@ These are the next steps, in order. Raise them one at a time. Do not begin any w
 owner's approval.
 
 1. The brief's open questions, in its section 9, in the approved order 4, 7, 6, 5, 3, 1
-   (see Decided). Questions 4 and 7 are done. Question 6, the sandbox, is under way: see
-   In flight.
-2. In project-kit, with the owner's approval and from a session there: delete the vibe-kit
-   entry under In flight in its `NEXT.md`, which says to do so once this file exists. Its
-   three commits are pushed: on 2026-11-20 at 00:45 UTC its `origin/main` was `83b8a27`,
-   0 behind and 0 ahead after a fetch.
+   (see Decided). Questions 4, 7 and 6 are done. Question 5, measurement, is next.
+
+The cleanup in project-kit that was item 2 is withdrawn: see Decided, 2026-12-14.
 
 ## Committed, pushed, released: three separate questions
 
-As of 2026-12-11 00:48 UTC. Re-check with the block at the top of this file.
+As of 2026-12-12 01:08 UTC. Re-check with the block at the top of this file.
 
-**Uncommitted.** Nothing. This update and the HTTPS sentence in `kit/CLAUDE.md` are
-committed together, at the owner's request on 2026-12-11.
+**Uncommitted.** Nothing staged is left: this update, question 6's records in
+`docs/sandbox-2026-12-09.md` and the brief, and the project-kit decision are committed
+together, at the owner's request on 2026-12-14. Not yet approved and not written: the
+`docs/README.md` line describing the sandbox doc as holding "the open question on
+credential files", proposed to become "the decisions, including credential files and
+HTTPS remotes".
 
-**Unpushed.** Nothing before this update: the owner pushed `80b02a7`, and on 2026-12-11 at
-18:29 UTC `git ls-remote` showed GitHub `main` at `80b02a7`, 0 behind and 0 ahead after a
+**Unpushed.** Nothing before this update: the owner pushed `7b3e2fb`, and on 2026-12-12 at
+01:08 UTC `git ls-remote` showed GitHub `main` at `7b3e2fb`, 0 behind and 0 ahead after a
 fetch. The commit that holds this update will be unpushed once made.
 This snapshot goes stale with the next commit. The `rev-list` line at the top answers it.
 
